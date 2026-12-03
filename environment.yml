@@ -1,0 +1,26 @@
+# conda env create -f environment.yml && conda activate dynmf
+# pip install --no-build-isolation submodules/diff-gaussian-rasterization submodules/simple-knn
+# (nvcc 11.8 needs a host gcc <= 11; if yours is newer: conda install -c conda-forge gxx=11)
+name: dynmf
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  # nvcc 11.8 and the CUDA runtime headers, to build the extensions against torch cu118.
+  # Channel-pinned so that conda-forge's newer CUDA packages cannot be mixed in.
+  - nvidia/label/cuda-11.8.0::cuda-nvcc=11.8.89
+  - nvidia/label/cuda-11.8.0::cuda-cudart=11.8.89
+  - nvidia/label/cuda-11.8.0::cuda-cudart-dev=11.8.89
+  - nvidia/label/cuda-11.8.0::cuda-cccl=11.8.89
+  - pip:
+    - --extra-index-url https://download.pytorch.org/whl/cu118
+    - torch==2.1.2+cu118
+    - torchvision==0.16.2+cu118
+    - setuptools<70
+    - numpy<2
+    - plyfile
+    - tqdm
+    - lpips
+    - imageio
+    - imageio-ffmpeg

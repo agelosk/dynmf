@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+output/
+data/
+*.mp4
+!imgs/*
